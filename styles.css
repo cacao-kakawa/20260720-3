@@ -1,0 +1,142 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #2b2320;
+  background: #faf6f2;
+  line-height: 1.5;
+}
+
+/* 히어로 영역 */
+.hero {
+  padding: 3rem 1.25rem 2rem;
+  text-align: center;
+  background: #4a2c20;
+  color: #fff;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.hero .subtitle {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+/* 소개 카드 3개 */
+.intro-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.intro-card {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e8ddd3;
+  border-radius: 12px;
+}
+
+.intro-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #7a4a30;
+}
+
+.intro-card p {
+  margin: 0;
+}
+
+/* 예약 문의 폼 */
+.booking-form h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.form-field {
+  margin-bottom: 1.25rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 16px; /* iOS에서 입력 시 자동 확대되는 것을 방지 */
+  border: 1px solid #cbb9a8;
+  border-radius: 8px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #7a4a30;
+  outline-offset: 1px;
+}
+
+.form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-message {
+  min-height: 1.2em;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.form-message--error {
+  color: #b3261e;
+}
+
+.form-message--success {
+  color: #1e7a34;
+}
+
+.booking-form button[type="submit"] {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #7a4a30;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.booking-form button[type="submit"]:active {
+  background: #5f3a25;
+}
+
+/* 태블릿 이상: 카드 3열 */
+@media (min-width: 700px) {
+  main {
+    max-width: 720px;
+  }
+
+  .intro-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

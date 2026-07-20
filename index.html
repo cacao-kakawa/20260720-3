@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초콜릿 클래스 예약</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 히어로 영역: 대표 문구 + 한 줄 소개 -->
+  <header class="hero">
+    <h1>주말엔, 달콤한 하루를 만들어요</h1>
+    <p class="subtitle">손끝으로 완성하는 나만의 초콜릿, 원데이 클래스</p>
+  </header>
+
+  <!-- 소개 카드 3개: 무엇을 / 얼마에 / 어디서 -->
+  <main>
+    <section class="intro-cards">
+      <article class="intro-card">
+        <h2>무엇을</h2>
+        <p>초콜릿 클래스 설명이 들어갑니다.</p>
+      </article>
+
+      <article class="intro-card">
+        <h2>얼마에</h2>
+        <p>가격 정보가 들어갑니다.</p>
+      </article>
+
+      <article class="intro-card">
+        <h2>어디서</h2>
+        <p>위치 정보가 들어갑니다.</p>
+      </article>
+    </section>
+
+    <!-- 예약 문의 폼 -->
+    <section class="booking-form">
+      <h2>예약 문의</h2>
+      <form id="booking-form" novalidate>
+        <div class="form-field">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="contact">연락처</label>
+          <input type="tel" id="contact" name="contact" required>
+        </div>
+
+        <div class="form-field">
+          <label for="desired-date">희망 날짜</label>
+          <input type="date" id="desired-date" name="desired_date" required>
+        </div>
+
+        <div class="form-field">
+          <label for="message">요청사항</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+
+        <p id="form-message" class="form-message" role="alert"></p>
+
+        <button type="submit">접수하기</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Supabase JS 라이브러리 (CDN 방식으로 불러오기) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // ↓↓↓ Supabase 프로젝트 URL과 anon(공개용) key를 넣는 위치입니다 ↓↓↓
+    const SUPABASE_URL = 'https://nscqceudajurmlfqhcfm.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_qZ6H135YY9MOqCS1tV4A4g_lLGMPSpk';
+    // ↑↑↑ anon key는 공개되어도 되는 키지만, service_role key는 절대 여기 넣지 않습니다 ↑↑↑
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const bookingForm = document.getElementById('booking-form');
+    const formMessage = document.getElementById('form-message');
+
+    bookingForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const desiredDate = document.getElementById('desired-date').value.trim();
+      const request = document.getElementById('message').value.trim();
+
+      if (!name || !contact || !desiredDate) {
+        formMessage.textContent = '이름, 연락처, 희망 날짜를 모두 입력해주세요.';
+        formMessage.className = 'form-message form-message--error';
+        return;
+      }
+
+      // reservations 테이블에 예약 정보를 저장합니다 (status는 DB 기본값 '대기'를 그대로 사용)
+      const { error } = await supabase
+        .from('reservations')
+        .insert({
+          name: name,
+          contact: contact,
+          hope_date: desiredDate,
+          request: request || null,
+        });
+
+      // insert가 실패한 경우 반드시 확인해서 화면에 알려줍니다
+      if (error) {
+        console.error('예약 저장 실패:', error);
+        formMessage.textContent = '예약 접수 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.';
+        formMessage.className = 'form-message form-message--error';
+        return;
+      }
+
+      formMessage.textContent = '접수되었습니다.';
+      formMessage.className = 'form-message form-message--success';
+      bookingForm.reset();
+    });
+  </script>
+
+</body>
+</html>
